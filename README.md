@@ -7,7 +7,6 @@ Built with React, Vite, Tailwind CSS, GSAP, Three.js and React Bits.
 ## Run it
 
 ```bash
-cd site
 npm install
 npm run dev
 ```
@@ -15,14 +14,19 @@ npm run dev
 ## Build it
 
 ```bash
-cd site
 npm run build
 ```
 
-The finished static site is written to `site/dist`.
+The finished static site is written to `dist`.
+
+## Deploy on Cloudflare Pages
+
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: leave empty
 
 ## Notes
 
-- Page text and links live in `site/src/content.js` and `site/src/sections/`.
+- Page text and links live in `src/content.js` and `src/sections/`.
 - The opening film and the three menu close-ups are AI generated from photos of the bakery's food.
 - Phones and reduced-motion visitors get a still image instead of the scroll film.

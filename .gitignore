@@ -1,6 +1,8 @@
 .DS_Store
 node_modules/
 dist/
+*.log
+*.local
 # raw AI generations, local tooling, and the third-party skill
 review/
 tools/
