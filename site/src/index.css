@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #3d070b;
+  --color-deep: #2a0407;
+  --color-cherry: #5c0a0f;
+  --color-red: #ff3131;
+  --color-red-ink: #b8101f;
+  --color-cream: #f4eade;
+  --color-cream-soft: #e3cdbd;
+  --color-ink: #3a1114;
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --ease-film: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+html, body { overflow-x: hidden; overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { background: var(--color-canvas); color: var(--color-cream); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; }
+
+@utility wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+@utility kicker { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase; }
+@utility h-display { font-family: var(--font-display); font-weight: 600; line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; font-weight: 700; text-shadow: none; transition: transform .35s var(--ease-film), background-color .35s, color .35s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-red { background: var(--color-red); color: var(--color-deep); }
+.btn-red:hover { background: #ff5a4f; }
+.btn-line { border: 1.5px solid currentColor; }
+
+/* ---------- scroll film ---------- */
+.film { position: relative; height: 640vh; }
+.film-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--color-cherry); }
+.film-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.film-video { opacity: 0; transition: opacity .8s var(--ease-film); will-change: transform; }
+.film-stage.video-ready .film-video { opacity: 1; }
+.film-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 120% 90% at 50% 45%, rgba(30,2,4,0) 40%, rgba(30,2,4,.55) 100%); }
+.band { position: absolute; inset: 0; pointer-events: none; opacity: 0; text-shadow: 0 1px 2px rgba(30,2,4,.9), 0 3px 14px rgba(30,2,4,.7), 0 10px 44px rgba(30,2,4,.75); }
+.band::before { content: ''; position: absolute; inset: 0; opacity: calc(.3 + .7 * var(--k, 1)); background: radial-gradient(ellipse 58% 62% at 20% 72%, rgba(30,2,4,.82) 0%, rgba(30,2,4,.62) 46%, rgba(30,2,4,0) 78%); }
+.band-inner { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding-bottom: 12vh; }
+.band .rise { opacity: var(--k, 0); transform: translateY(calc((1 - var(--k, 0)) * var(--from, -28px))); }
+.band .rise-2 { --kc: clamp(0, (var(--k, 0) - .35) * 1.6, 1); opacity: var(--kc); transform: translateY(calc((1 - var(--kc)) * 22px)); }
+.band .btn { pointer-events: auto; }
+.band[data-off] .btn { visibility: hidden; }
+.film-static { display: none; }
+
+/* The five still-image gates. Keep identical to GATES in Film.jsx */
+@media (max-width: 720px), (orientation: portrait) and (max-width: 1024px), (orientation: portrait) and (pointer: coarse), (orientation: landscape) and (pointer: coarse) and (max-height: 560px), (prefers-reduced-motion: reduce) {
+  .film { display: none; }
+  .film-static { display: flex; }
+}
+
+/* ---------- strip, cards, motifs ---------- */
+.strip { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: max(20px, calc((100vw - 1440px) / 2 + 56px)); }
+.strip > * { scroll-snap-align: center; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .strip { overflow: visible; width: max-content; } }
+.sprockets { height: 14px; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(244,234,222,.28) 14px 30px, transparent 30px 44px); }
+.zoom img { transition: transform 1.2s var(--ease-film); }
+.zoom:hover img { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }
